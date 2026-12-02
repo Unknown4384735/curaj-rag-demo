@@ -3,9 +3,12 @@ from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer, CrossEncoder
 from rank_bm25 import BM25Okapi
 
+# Done By Me
 st.set_page_config(page_title="CURAJ Hybrid RAG PDF Search", layout="wide")
 
+# value by AI
 CHUNK_SIZE, STEP_SIZE, CUTOFF = 140, 100, -5.0
+
 STOP_WORDS = [
     "a", "an", "the", "is", "are", "was", "were", "be", "in", "on", "at",
     "to", "for", "of", "and", "or", "by", "as", "with", "from", "about",
@@ -15,6 +18,7 @@ STOP_WORDS = [
 
 
 # 1. Clean text & drop filler words (keeps dots for codes like 6.0MBD71)
+# Done by Me
 def tokenize(text):
     clean = ""
     for ch in text.lower():
@@ -32,7 +36,8 @@ def tokenize(text):
     return tokens if tokens else words
 
 
-# 2. Cosine Similarity (plain loop, no NumPy — vectors are already length 1)
+# 2. Cosine Similarity 
+# Done by Me
 def cosine_sim(v1, v2):
     total = 0.0
     for i in range(len(v1)):
@@ -41,6 +46,7 @@ def cosine_sim(v1, v2):
 
 
 # 3. Split uploaded PDF into small overlapping chunks
+# Refers to official Documentation
 def chunk_pdf(pdf_file):
     reader = PdfReader(pdf_file)
     chunks = []
@@ -60,6 +66,7 @@ def chunk_pdf(pdf_file):
 
 # 4. Cache AI models & PDF index so searches stay instant
 @st.cache_resource
+# Already Know 
 def load_models():
     return (
         SentenceTransformer("all-MiniLM-L6-v2"),
@@ -68,6 +75,7 @@ def load_models():
 
 
 @st.cache_resource
+# Refers official Documentation
 def build_index(texts, _embed_model):
     vecs = _embed_model.encode(texts, normalize_embeddings=True)
     tokenized = []
@@ -75,7 +83,7 @@ def build_index(texts, _embed_model):
         tokenized.append(tokenize(t))
     return vecs, BM25Okapi(tokenized)
 
-
+# Refers offficial Documentation
 def show_top3(col, title, results, docs):
     with col:
         st.markdown(f"### {title}")
@@ -117,7 +125,8 @@ if not query.strip():
     st.stop()
 
 
-# --- STAGE 1: VECTOR SEARCH (Meaning) ---
+# Refer Official Documentation
+# --- STAGE 1: VECTOR SEARCH (Meaning) --- 
 q_vec = embed_model.encode(query, normalize_embeddings=True)
 vec_res = []
 for i in range(len(texts)):
@@ -145,6 +154,7 @@ hybrid_res = list(rrf.items())
 hybrid_res.sort(key=lambda x: x[1], reverse=True)
 
 
+# Refer Official Documentation 
 # --- STAGE 3: AI RERANKER (Top 10 Side-by-Side) ---
 top10 = hybrid_res[:10]
 pairs = []
