@@ -66,7 +66,7 @@ def chunk_pdf(pdf_file):
 
 # 4. Cache AI models & PDF index so searches stay instant
 @st.cache_resource
-# Already Know 
+# Done by Me 
 def load_models():
     return (
         SentenceTransformer("all-MiniLM-L6-v2"),
