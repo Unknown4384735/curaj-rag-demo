@@ -38,11 +38,24 @@ def tokenize(text):
 
 # 2. Cosine Similarity 
 # Done by Me
+import math
+
 def cosine_sim(v1, v2):
-    total = 0.0
+    dot = 0.0
+    mag1 = 0.0
+    mag2 = 0.0
+
     for i in range(len(v1)):
-        total += float(v1[i]) * float(v2[i])
-    return total
+        a = float(v1[i])
+        b = float(v2[i])
+        dot += a * b          # Numerator: A · B
+        mag1 += a * a         # Sum of squares for A
+        mag2 += b * b         # Sum of squares for B
+
+    if mag1 == 0 or mag2 == 0:
+        return 0.0
+
+    return dot / (math.sqrt(mag1) * math.sqrt(mag2))
 
 
 # 3. Split uploaded PDF into small overlapping chunks
