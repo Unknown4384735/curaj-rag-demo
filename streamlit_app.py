@@ -6,7 +6,7 @@ from rank_bm25 import BM25Okapi
 # Done By Me
 st.set_page_config(page_title="CURAJ Hybrid RAG PDF Search", layout="wide")
 
-# value by AI
+# values by AI
 CHUNK_SIZE, STEP_SIZE, CUTOFF = 140, 100, -5.0
 
 STOP_WORDS = [
