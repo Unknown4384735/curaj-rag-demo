@@ -59,7 +59,7 @@ def cosine_sim(v1, v2):
 
 
 # 3. Split uploaded PDF into small overlapping chunks
-# Refers to official Documentation
+# Refer to official Documentation
 def chunk_pdf(pdf_file):
     reader = PdfReader(pdf_file)
     chunks = []
@@ -88,7 +88,7 @@ def load_models():
 
 
 @st.cache_resource
-# Refers official Documentation
+# Refer to official Documentation
 def build_index(texts, _embed_model):
     vecs = _embed_model.encode(texts, normalize_embeddings=True)
     tokenized = []
@@ -96,7 +96,7 @@ def build_index(texts, _embed_model):
         tokenized.append(tokenize(t))
     return vecs, BM25Okapi(tokenized)
 
-# Refers offficial Documentation
+# Refer to official Documentation
 def show_top3(col, title, results, docs):
     with col:
         st.markdown(f"### {title}")
