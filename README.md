@@ -2,7 +2,7 @@
 
 I built this project for my Programming in Python (6.0MBD71) coursework to see how retrieval works inside a RAG (Retrieval-Augmented Generation) pipeline.
 
-Rather than calling an external LLM API to generate paragraphs, this app focuses on the retrieval side—taking uploaded PDFs, breaking them into chunks, and ranking the most relevant section locally using basic Python structures.
+Rather than calling an external LLM API to generate paragraphs, this app focuses on the retrieval side-taking uploaded PDFs, breaking them into chunks, and ranking the most relevant section locally using basic Python structures.
 
 ## How the Search Pipeline Works
 
